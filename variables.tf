@@ -10,6 +10,11 @@ Optional:
     - include_disk_luns
     - protection_state
     - source_vm_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
     include_disk_luns   = optional(set(number))
     protection_state    = optional(string)
     source_vm_id        = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
